@@ -46,10 +46,24 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 *.ipynb_checkpoints
+*.ipynb
 
 # Node (for frontend)
 node_modules/
 package-lock.json
 
-# Model / binary artifacts (optional)
+# Runtime files
+chatbot.db
+chatbot.db-shm
+chatbot.db-wal
+streamlit_run.log
+streamlit_run.err.log
+
+# Model / binary artifacts
 *.pkl
+
+# Local datasets and media
+*.csv
+*.png
+*.jpg
+*.jpeg

@@ -1,162 +1,161 @@
-# 🚗 Car Price AI Chatbot-ML-Powered-Knowledge-Base-Chatbot
+# Multi-Agent RAG Chatbot
 
+A Streamlit-based LangGraph chatbot that combines document question answering with useful tools: PDF RAG, DuckDuckGo web search, stock price lookup, and a calculator. The app keeps conversations in SQLite checkpoints so each chat thread can continue with its own context.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/your-username/your-app-name)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+## Features
 
-An intelligent chatbot for Indian car pricing, resale value estimation, and car knowledge using ML + RAG (Retrieval-Augmented Generation). Predict used-car prices with machine learning or explore car-domain insights with AI-powered knowledge retrieval.
+- **PDF RAG Chat**: Upload a PDF and ask questions from its content.
+- **LangGraph Workflow**: Tool-using chatbot graph with checkpointed conversation state.
+- **DuckDuckGo Search**: Ask current/general web questions through a search tool.
+- **Stock Price Tool**: Fetch stock quote data for symbols like `AAPL` or `TSLA`.
+- **Calculator Tool**: Handle basic arithmetic reliably through a dedicated tool.
+- **Threaded Conversations**: Continue or switch between saved chat threads.
+- **Streamlit UI**: Simple browser interface for uploading PDFs and chatting.
 
-## ✨ Features
+## Tech Stack
 
-- **ML Price Prediction**: Estimate used-car prices based on brand, model, year, kilometers, and fuel type.
-- **RAG Knowledge Base**: Answer questions about car resale, depreciation, fuel efficiency, and buying tips.
-- **Intelligent Routing**: Automatically routes queries to ML or RAG based on intent.
-- **Streamlit UI**: Clean, responsive web interface for easy interaction.
-- **Production-Ready**: Deployable on Streamlit Cloud, Heroku, or any cloud platform.
+- Python
+- Streamlit
+- LangGraph
+- LangChain
+- Groq / ChatGroq
+- FAISS
+- HuggingFace embeddings
+- SQLite checkpointing
+- DuckDuckGo Search
 
-## 🏗️ Architecture
+## Project Structure
 
-- **ML Component**: Scikit-learn Linear Regression model for price prediction.
-- **RAG Component**: FAISS vector store with HuggingFace embeddings for knowledge retrieval.
-- **Orchestration**: LangGraph for stateful conversation routing.
-- **UI**: Streamlit for web app.
-- **LLM**: Groq API (Llama 3.3) for natural language responses.
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.12+
-- Git
-
-### Installation
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/anamika-1520/ML-Powered-Knowledge-Base-Chatbot.git
-   cd ML-Powered-Knowledge-Base-Chatbot
-   ```
-
-2. **Create virtual environment**:
-   ```bash
-   python -m venv .venv
-   # Windows
-   .venv\Scripts\activate
-   # macOS/Linux
-   source .venv/bin/activate
-   ```
-
-3. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Set up environment variables**:
-   - Copy `.env.example` to `.env` for local development.
-   - Add your API keys:
-     ```bash
-     GROQ_API_KEY=your_groq_api_key_here
-     HUGGINGFACEHUB_ACCESS_TOKEN=your_huggingface_token_here
-     LANGCHAIN_API_KEY=your_langchain_api_key_here
-     ```
-   - For Streamlit Cloud, configure these values in the app's Secrets section instead of using `.env`.
-
-5. **Run the app**:
-   ```bash
-   streamlit run app.py
-   ```
-
-Visit `http://localhost:8501` to interact with the chatbot!
-
-## 📁 Project Structure
-
-```
-├── app.py                    # Streamlit web application
-├── graph.py                  # LangGraph orchestration logic
-├── ml_tool.py                # ML prediction utilities
-├── rag_faiss.py              # RAG knowledge base setup
-├── car_price_predictor.ipynb # Jupyter notebook for experimentation
-├── LinearRegressionModel.pkl # Trained ML model (binary)
-├── requirements.txt          # Python dependencies
-├── .env.example              # Environment variables template
-├── .gitignore               # Git ignore rules
-└── README.md                # This file
+```text
+.
+├── streamlit_rag_frontend.py   # Streamlit app UI
+├── backend_rag.py              # LangGraph backend, RAG, and tools
+├── requirements.txt            # Python dependencies
+├── .env.example                # Environment variable template
+├── .gitignore                  # Files/folders ignored by Git
+└── README.md                   # Project documentation
 ```
 
-## 🔧 Configuration
+## Tools Included
 
-### Environment Variables
-- `GROQ_API_KEY`: Required for LLM responses (get from [Groq Console](https://console.groq.com))
+| Tool | Purpose |
+| --- | --- |
+| `rag_tool` | Retrieves answers from uploaded PDF content |
+| `DuckDuckGoSearchRun` | Searches the web for general/current information |
+| `get_stock_price` | Gets stock quote data for a ticker symbol |
+| `calculator` | Performs add, subtract, multiply, and divide operations |
 
-### Model Details
-- **ML Model**: Linear Regression trained on Indian car dataset
-- **Supported Brands**: Toyota, Honda, Ford, BMW, Hyundai, Maruti
-- **Embeddings**: MiniLM-L6-v2 (HuggingFace)
-- **Vector DB**: FAISS for efficient similarity search
+## Setup
 
-## 🌐 Deployment
+### 1. Clone the repository
 
-### Streamlit Cloud (Recommended)
-1. Fork this repo to your GitHub.
-2. Go to [share.streamlit.io](https://share.streamlit.io).
-3. Connect your GitHub and select this repo.
-4. Set main file as `app.py`.
-5. Add secrets in app settings:
-   ```
-   GROQ_API_KEY = "your_key_here"
-   ```
-6. Deploy!
-
-### Other Platforms
-- **Heroku**: Add `Procfile` with `web: streamlit run app.py --server.port $PORT`
-- **Vercel**: Use their Python runtime.
-- **Docker**: Build from included `requirements.txt`.
-
-## 💡 Usage Examples
-
-### Price Prediction
-```
-User: Predict price of 2021 Honda City Petrol 35,000 km
-Bot: Estimated Used-Car Price: Rs. 628,784
-     Expected Range: Rs. 597,000 - Rs. 660,000
+```bash
+git clone <your-repo-url>
+cd <your-repo-name>
 ```
 
-### Knowledge Query
-```
-User: What factors affect car resale value?
-Bot: Car resale depends on brand, year, kilometers, fuel type, service history...
-```
+### 2. Create and activate a virtual environment
 
-### Casual Chat
-```
-User: How are you?
-Bot: I'm here and ready to help with car questions!
+```bash
+python -m venv myenv
 ```
 
-## 🤝 Contributing
+Windows:
 
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature-name`
-3. Commit changes: `git commit -m 'Add feature'`
-4. Push to branch: `git push origin feature-name`
-5. Open a Pull Request.
+```bash
+myenv\Scripts\activate
+```
 
-## 📄 License
+macOS/Linux:
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```bash
+source myenv/bin/activate
+```
 
-## 🙏 Acknowledgments
+### 3. Install dependencies
 
-- Built with [LangGraph](https://langchain-ai.github.io/langgraph/), [Streamlit](https://streamlit.io/), and [Groq](https://groq.com/)
-- Car dataset and knowledge base inspired by Indian automotive market research
-- Icons from [Streamlit](https://streamlit.io/)
+```bash
+pip install -r requirements.txt
+```
 
-## 📞 Support
+### 4. Configure environment variables
 
-For questions or issues:
-- Open an [issue](https://github.com/anamika-1520/ML-Powered-Knowledge-Base-Chatbot/issues) on GitHub
-- Check the [discussions](https://github.com/anamika-1520/ML-Powered-Knowledge-Base-Chatbot/discussions) tab
+Create a `.env` file from `.env.example`:
 
----
+```bash
+cp .env.example .env
+```
 
-**Made with ❤️ for car enthusiasts in India**
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Add your API keys:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+HUGGINGFACEHUB_ACCESS_TOKEN=your_huggingface_token_here
+LANGCHAIN_API_KEY=your_langchain_api_key_here
+```
+
+`GROQ_API_KEY` is required. The other keys are optional depending on your setup.
+
+## Run The App
+
+```bash
+streamlit run streamlit_rag_frontend.py
+```
+
+Then open:
+
+```text
+http://localhost:8501
+```
+
+If you are using the existing `myenv` environment:
+
+```powershell
+.\myenv\Scripts\python.exe -m streamlit run streamlit_rag_frontend.py
+```
+
+## Usage
+
+1. Start the Streamlit app.
+2. Upload a PDF from the sidebar.
+3. Ask questions about the uploaded document.
+4. Ask tool-based questions, for example:
+
+```text
+Summarize this PDF.
+What are the key points from page 2?
+Search the web for recent AI agent trends.
+What is the stock price of AAPL?
+Calculate 2345 * 17.
+```
+
+## Notes
+
+- Do not commit `.env` to GitHub.
+- `chatbot.db` stores local conversation checkpoints and can be regenerated.
+- Groq free/on-demand accounts may hit rate limits; wait for reset or use an upgraded/fresh key.
+- This repo is focused on RAG and tools only. ML/car-price files are not required.
+
+## Suggested `.gitignore`
+
+```gitignore
+.env
+myenv/
+.venv/
+__pycache__/
+*.pyc
+chatbot.db-shm
+chatbot.db-wal
+streamlit_run.log
+streamlit_run.err.log
+```
+
+## License
+
+MIT License
