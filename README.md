@@ -1,161 +1,293 @@
-# Multi-Agent RAG Chatbot
+# 🚀 Multi-Agent RAG Assistant
 
-A Streamlit-based LangGraph chatbot that combines document question answering with useful tools: PDF RAG, DuckDuckGo web search, stock price lookup, and a calculator. The app keeps conversations in SQLite checkpoints so each chat thread can continue with its own context.
+An end-to-end **Agentic AI Assistant** built using **LangGraph**, **LangChain**, **Groq LLMs**, **FAISS**, and **Streamlit**. The system combines Retrieval-Augmented Generation (RAG), real-time web search, financial intelligence, mathematical reasoning, and persistent conversational memory into a single intelligent platform.
 
-## Features
+Unlike traditional chatbots, the assistant dynamically analyzes user intent and autonomously selects the most appropriate tool or agent to answer queries accurately and efficiently.
 
-- **PDF RAG Chat**: Upload a PDF and ask questions from its content.
-- **LangGraph Workflow**: Tool-using chatbot graph with checkpointed conversation state.
-- **DuckDuckGo Search**: Ask current/general web questions through a search tool.
-- **Stock Price Tool**: Fetch stock quote data for symbols like `AAPL` or `TSLA`.
-- **Calculator Tool**: Handle basic arithmetic reliably through a dedicated tool.
-- **Threaded Conversations**: Continue or switch between saved chat threads.
-- **Streamlit UI**: Simple browser interface for uploading PDFs and chatting.
+---
 
-## Tech Stack
+## 🌟 Features
 
-- Python
-- Streamlit
-- LangGraph
-- LangChain
-- Groq / ChatGroq
-- FAISS
-- HuggingFace embeddings
-- SQLite checkpointing
-- DuckDuckGo Search
+### 🧠 Multi-Agent Orchestration
 
-## Project Structure
+* Built using LangGraph for graph-based agent workflows.
+* Dynamically routes queries to specialized tools.
+* Supports autonomous tool selection and execution.
+
+### 📄 Advanced PDF RAG
+
+* Upload and chat with PDF documents.
+* Semantic document retrieval using FAISS.
+* Context-aware answers grounded in document content.
+* Supports document summarization and question answering.
+
+### 🌐 Real-Time Web Search
+
+* Integrated DuckDuckGo Search for current information retrieval.
+* Handles queries beyond the LLM knowledge cutoff.
+
+### 📈 Financial Intelligence Tool
+
+* Retrieves stock market information using ticker symbols.
+* Supports companies such as AAPL, TSLA, NVDA, MSFT, and more.
+
+### 🧮 Calculator Tool
+
+* Dedicated arithmetic tool for reliable calculations.
+* Reduces hallucinations in mathematical operations.
+
+### 💾 Persistent Conversational Memory
+
+* SQLite-based checkpointing.
+* Thread-specific conversation history.
+* Resume previous chats without losing context.
+
+### 🎨 Interactive Streamlit Interface
+
+* Clean and responsive chat interface.
+* PDF upload functionality.
+* Conversation thread management.
+* Real-time response generation.
+
+---
+
+# 🏗️ Architecture
+
+```text
+User Query
+     │
+     ▼
+LangGraph Orchestrator
+     │
+ ┌───┼───────────────┬───────────────┐
+ │   │               │               │
+ ▼   ▼               ▼               ▼
+
+PDF RAG Agent   Web Search    Stock Agent
+
+                    ▼
+             Calculator Agent
+
+                    ▼
+           Response Generation
+
+                    ▼
+           SQLite Memory Store
+```
+
+---
+
+# 🛠️ Tech Stack
+
+| Category        | Technology                 |
+| --------------- | -------------------------- |
+| Language        | Python                     |
+| LLM Framework   | LangChain                  |
+| Agent Framework | LangGraph                  |
+| LLM             | Groq (ChatGroq)            |
+| Embeddings      | HuggingFace Embeddings     |
+| Vector Store    | FAISS                      |
+| Search          | DuckDuckGo Search          |
+| Database        | SQLite                     |
+| Frontend        | Streamlit                  |
+| Environment     | Python Virtual Environment |
+| Configuration   | dotenv                     |
+
+---
+
+# 📂 Project Structure
 
 ```text
 .
-├── streamlit_rag_frontend.py   # Streamlit app UI
-├── backend_rag.py              # LangGraph backend, RAG, and tools
-├── requirements.txt            # Python dependencies
-├── .env.example                # Environment variable template
-├── .gitignore                  # Files/folders ignored by Git
-└── README.md                   # Project documentation
+├── streamlit_rag_frontend.py
+│
+├── backend_rag.py
+│
+├── requirements.txt
+│
+├── .env.example
+│
+├── README.md
+│
+├── chatbot.db
+│
+└── .gitignore
 ```
 
-## Tools Included
+---
 
-| Tool | Purpose |
-| --- | --- |
-| `rag_tool` | Retrieves answers from uploaded PDF content |
-| `DuckDuckGoSearchRun` | Searches the web for general/current information |
-| `get_stock_price` | Gets stock quote data for a ticker symbol |
-| `calculator` | Performs add, subtract, multiply, and divide operations |
+# ⚙️ Installation
 
-## Setup
-
-### 1. Clone the repository
+## 1. Clone the Repository
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-name>
+git clone https://github.com/your-username/multi-agent-rag-assistant.git
+
+cd multi-agent-rag-assistant
 ```
 
-### 2. Create and activate a virtual environment
+## 2. Create Virtual Environment
 
 ```bash
 python -m venv myenv
 ```
 
-Windows:
+### Windows
 
 ```bash
 myenv\Scripts\activate
 ```
 
-macOS/Linux:
+### Linux/macOS
 
 ```bash
 source myenv/bin/activate
 ```
 
-### 3. Install dependencies
+## 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+---
 
-Create a `.env` file from `.env.example`:
+# 🔑 Environment Variables
 
-```bash
-cp .env.example .env
-```
-
-On Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Add your API keys:
+Create a `.env` file in the project root.
 
 ```env
-GROQ_API_KEY=your_groq_api_key_here
-HUGGINGFACEHUB_ACCESS_TOKEN=your_huggingface_token_here
-LANGCHAIN_API_KEY=your_langchain_api_key_here
+GROQ_API_KEY=your_groq_api_key
+
+HUGGINGFACEHUB_ACCESS_TOKEN=your_huggingface_token
+
+LANGCHAIN_API_KEY=your_langchain_api_key
 ```
 
-`GROQ_API_KEY` is required. The other keys are optional depending on your setup.
+### Required
 
-## Run The App
+* GROQ_API_KEY
+
+### Optional
+
+* HUGGINGFACEHUB_ACCESS_TOKEN
+* LANGCHAIN_API_KEY
+
+---
+
+# ▶️ Run the Application
 
 ```bash
 streamlit run streamlit_rag_frontend.py
 ```
 
-Then open:
+Open:
 
 ```text
 http://localhost:8501
 ```
 
-If you are using the existing `myenv` environment:
+---
 
-```powershell
-.\myenv\Scripts\python.exe -m streamlit run streamlit_rag_frontend.py
-```
+# 💬 Example Queries
 
-## Usage
-
-1. Start the Streamlit app.
-2. Upload a PDF from the sidebar.
-3. Ask questions about the uploaded document.
-4. Ask tool-based questions, for example:
+## PDF-Based Questions
 
 ```text
-Summarize this PDF.
-What are the key points from page 2?
-Search the web for recent AI agent trends.
+Summarize this document.
+
+What are the key findings?
+
+Explain the methodology section.
+
+What is discussed on page 4?
+```
+
+## Web Search Queries
+
+```text
+Latest developments in AI agents.
+
+Recent Generative AI trends.
+
+Current technology news.
+```
+
+## Financial Queries
+
+```text
 What is the stock price of AAPL?
-Calculate 2345 * 17.
+
+Show TSLA stock information.
+
+Compare NVDA and AMD.
 ```
 
-## Notes
+## Calculator Queries
 
-- Do not commit `.env` to GitHub.
-- `chatbot.db` stores local conversation checkpoints and can be regenerated.
-- Groq free/on-demand accounts may hit rate limits; wait for reset or use an upgraded/fresh key.
-- This repo is focused on RAG and tools only. ML/car-price files are not required.
+```text
+2345 * 17
 
-## Suggested `.gitignore`
+(1250 + 700) / 5
 
-```gitignore
-.env
-myenv/
-.venv/
-__pycache__/
-*.pyc
-chatbot.db-shm
-chatbot.db-wal
-streamlit_run.log
-streamlit_run.err.log
+18% of 75000
 ```
 
-## License
+---
+
+# 🔄 Workflow
+
+1. User submits a query.
+2. LangGraph orchestrator analyzes intent.
+3. Appropriate tool or agent is selected.
+4. Retrieved information is passed to the LLM.
+5. Response is generated.
+6. Conversation state is saved to SQLite.
+7. User receives a context-aware answer.
+
+---
+
+# 🚀 Skills Demonstrated
+
+* Agentic AI
+* Multi-Agent Systems
+* Retrieval-Augmented Generation (RAG)
+* LangGraph
+* LangChain
+* LLM Orchestration
+* Prompt Engineering
+* Vector Databases
+* Semantic Search
+* Conversational AI
+* Memory Management
+* Streamlit Development
+* End-to-End AI Application Development
+
+---
+
+# 🔮 Future Improvements
+
+* Multi-PDF Retrieval
+* Hybrid Search (Vector + Keyword Search)
+* Multi-Modal Support
+* Voice Interaction
+* User Authentication
+* Cloud Deployment (AWS/GCP/Azure)
+* Knowledge Graph Integration
+* Advanced Agent Collaboration
+
+---
+
+# 📜 License
 
 MIT License
+
+---
+
+## 👩‍💻 Author
+
+**Anamika**
+
+M.Tech, IIT (ISM) Dhanbad
+
+Interested in Artificial Intelligence, Machine Learning, Generative AI, Agentic AI Systems, and Large Language Models.
