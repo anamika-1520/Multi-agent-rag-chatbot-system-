@@ -268,7 +268,12 @@ tool_node = ToolNode(tools)
 # -------------------
 # 6. Checkpointer
 # -------------------
-conn = sqlite3.connect(database="chatbot.db", check_same_thread=False)
+database_path = os.getenv("CHATBOT_DB_PATH", "chatbot.db")
+database_dir = os.path.dirname(database_path)
+if database_dir:
+    os.makedirs(database_dir, exist_ok=True)
+
+conn = sqlite3.connect(database=database_path, check_same_thread=False)
 checkpointer = SqliteSaver(conn=conn)
 
 # -------------------

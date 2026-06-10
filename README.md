@@ -191,6 +191,48 @@ http://localhost:8501
 
 # 💬 Example Queries
 
+# Docker Deployment
+
+## 1. Create `.env`
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Add your `GROQ_API_KEY` inside `.env`.
+
+## 2. Build and Start
+
+```bash
+docker compose up --build
+```
+
+Open:
+
+```text
+http://localhost:8501
+```
+
+## 3. Stop
+
+```bash
+docker compose down
+```
+
+To remove saved local chat data too:
+
+```bash
+docker compose down -v
+```
+
+---
+
 ## PDF-Based Questions
 
 ```text
@@ -214,7 +256,6 @@ Current technology news.
 ```
 
 ## Financial Queries
-
 ```text
 What is the stock price of AAPL?
 
