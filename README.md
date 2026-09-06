@@ -329,6 +329,6 @@ MIT License
 
 **Anamika**
 
-M.Tech, IIT (ISM) Dhanbad
+M.Sc. , IIT (ISM) Dhanbad
 
 Interested in Artificial Intelligence, Machine Learning, Generative AI, Agentic AI Systems, and Large Language Models.
